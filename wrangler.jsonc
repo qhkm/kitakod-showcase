@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "superutils-app",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2024-11-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "licensehub-db",
+      "database_id": "ca873ca1-23ac-4b77-a1c9-f122887dbe54"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "superutils.app",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.superutils.app",
+      "custom_domain": true
+    }
+  ]
+}

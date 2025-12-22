@@ -1,0 +1,36 @@
+{
+  "name": "superutils.app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "build:worker": "opennextjs-cloudflare build",
+    "dev:worker": "opennextjs-cloudflare dev",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "deploy": "pnpm run build:worker && wrangler deploy"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.554.0",
+    "next": "15.5.9",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "stripe": "^17.4.0",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251216.0",
+    "@opennextjs/cloudflare": "^1.13.1",
+    "@tailwindcss/postcss": "^4.1.10",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "tailwindcss": "^4.1.10",
+    "typescript": "~5.8.2",
+    "wrangler": "^4.22.0"
+  }
+}
