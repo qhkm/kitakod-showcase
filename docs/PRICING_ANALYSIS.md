@@ -22,8 +22,8 @@ Many AI writing assistants charge recurring fees, but MagicCursor lets users bri
 ### DemonChat (AI chat client supporting ChatGPT, Claude, Gemini)
 A dedicated multi-model chat client is somewhat unique. Users currently access ChatGPT via web (free or $20/mo for Plus), Claude via web (some free access) or API, and Google's Gemini via services (pricing TBD). While there are free Mac wrappers for ChatGPT, an integrated client supporting multiple AI models could save power-users time. There isn't a well-known paid analog – perhaps Quora's Poe (free with optional subscription for faster access) or open-source chat apps. Given this, DemonChat's value lies in convenience and advanced features (conversation management, unified interface). We might benchmark it similar to a productivity app or messaging client, roughly **$20–$30 one-time**. For instance, an "ultimate" chat app that consolidates AI services could justify **~$29** standalone. (This assumes users still provide API access or credentials for the AI services, meaning the app's value is in orchestration and UI, not AI API costs.)
 
-### ScreenSeek (Screenshot organizer with tagging & smart search)
-Organizing and searching screenshots can be compared to features in Snagit and dedicated image organizers. TechSmith's **Snagit** (which includes capture, editing, and a library) historically sold for ~$50 one-time; as of 2025 it's moving to **$39/year subscription** for new versions. Snagit's library supports tags and OCR search. A purely organizational tool like ScreenSeek can also be compared to **Eagle** (an asset manager) priced at ~$29 one-time, or legacy apps like Ember/Pixave (~$20–$30). Considering this, ScreenSeek's perceived standalone value is around **$25–$30**. We'll use **$29** as an estimate, aligning with similar productivity utilities (and noting that users who need robust screenshot management often pay ~$40–$50 for tools like Snagit that include it among other features).
+### ThunderSearch (Screenshot organizer with tagging & smart search)
+Organizing and searching screenshots can be compared to features in Snagit and dedicated image organizers. TechSmith's **Snagit** (which includes capture, editing, and a library) historically sold for ~$50 one-time; as of 2025 it's moving to **$39/year subscription** for new versions. Snagit's library supports tags and OCR search. A purely organizational tool like ThunderSearch can also be compared to **Eagle** (an asset manager) priced at ~$29 one-time, or legacy apps like Ember/Pixave (~$20–$30). Considering this, ThunderSearch's perceived standalone value is around **$25–$30**. We'll use **$29** as an estimate, aligning with similar productivity utilities (and noting that users who need robust screenshot management often pay ~$40–$50 for tools like Snagit that include it among other features).
 
 ### QuickShot (Annotated screenshots with blur and sharing tools)
 This overlaps with popular screenshot utilities. **CleanShot X** is a close analog – it offers quick annotation, blurring sensitive info, and instant sharing. CleanShot costs **$29 one-time** for the app (with 1 year of updates). TechSmith's Snagit (again) is relevant for markup and sharing, effectively ~$50 one-time (or $39/year now). Given QuickShot's feature set (likely fast capture workflow, basic editing and easy sharing), a **~$29** standalone price is fitting – matching CleanShot X's perpetual license, which sets the bar in this category. This price point reflects a premium over free tools (like macOS's built-in screenshot or Skitch) due to advanced annotation and privacy blur features.
@@ -45,7 +45,7 @@ Taking the midpoints of these ranges, we can tabulate each SuperUtils app's appr
 | ShipMode (Site/app blocker) | $40 | Cold Turkey Blocker – $39 one-time; Focus – $49 one-time |
 | MagicCursor (AI writing assistant) | $80 | Elephas – $129 lifetime; MacGPT – Free (donation) |
 | DemonChat (Multi-model AI chat) | $30 | (Unique category; e.g. ChatGPT Plus – $20/mo) |
-| ScreenSeek (Screenshot organizer) | $30 | Snagit – ~$50 one-time (now $39/yr); Eagle – ~$29 one-time |
+| ThunderSearch (Screenshot organizer) | $30 | Snagit – ~$50 one-time (now $39/yr); Eagle – ~$29 one-time |
 | QuickShot (Screenshot annotation) | $30 | CleanShot X – $29 one-time; Snagit – ~$50 one-time |
 | RocketPrompt (AI prompt manager) | $25 | TextExpander – ~$40/year; Typinator – $39.99 |
 | **Total (sum of separate apps)** | **$430** | – |
@@ -111,7 +111,7 @@ To communicate the reasoning, here is a breakdown of the bundle price allocation
 | ShipMode | $40 | ~$16 |
 | MagicCursor | $80 | ~$16 |
 | DemonChat | $30 | ~$16 |
-| ScreenSeek | $30 | ~$16 |
+| ThunderSearch | $30 | ~$16 |
 | QuickShot | $30 | ~$16 |
 | RocketPrompt | $25 | ~$16 |
 | **Total** | **~$430** | **$149 (bundle price)** |

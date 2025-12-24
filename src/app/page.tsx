@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import {
   Mic,
   ClipboardCopy,
@@ -116,7 +117,9 @@ const APPS = [
     freeTier: '5,000 words/month',
     proTier: 'Unlimited transcription',
     status: 'live',
-    link: 'https://whisperin.app'
+    link: 'https://whisperin.app',
+    retailValue: 30,
+    comparable: 'MacWhisper $29'
   },
   {
     id: 'motion',
@@ -129,7 +132,9 @@ const APPS = [
     freeTier: '720p export',
     proTier: '4K + no watermark',
     status: 'live',
-    link: 'https://motiondeck.app'
+    link: 'https://motiondeck.app',
+    retailValue: 150,
+    comparable: 'ScreenFlow $169'
   },
   {
     id: 'clipboard',
@@ -142,7 +147,9 @@ const APPS = [
     freeTier: '20 clips',
     proTier: 'Unlimited + smart search',
     status: 'live',
-    link: 'https://clipboardpro.superutils.app'
+    link: 'https://clipboardpro.superutils.app',
+    retailValue: 15,
+    comparable: 'Pastebot $13'
   },
   {
     id: 'shipmode',
@@ -155,7 +162,9 @@ const APPS = [
     freeTier: 'Basic blocking',
     proTier: 'Schedules + streaks',
     status: 'live',
-    link: 'https://shipmode.app'
+    link: 'https://shipmode.app',
+    retailValue: 40,
+    comparable: 'Cold Turkey $39'
   },
   {
     id: 'cursor',
@@ -167,8 +176,10 @@ const APPS = [
     features: ['Universal AI', 'One hotkey', 'Use your own API key'],
     freeTier: '50 actions/day',
     proTier: 'Unlimited + custom prompts',
-    status: 'coming-soon',
-    link: '#'
+    status: 'live',
+    link: 'https://magiccursor.app',
+    retailValue: 80,
+    comparable: 'Elephas $129'
   },
   {
     id: 'demonchat',
@@ -181,11 +192,13 @@ const APPS = [
     freeTier: '100 messages/day',
     proTier: 'Unlimited + export',
     status: 'live',
-    link: '#'
+    link: '#',
+    retailValue: 30,
+    comparable: 'ChatGPT Plus $20/mo'
   },
   {
-    id: 'screenseek',
-    name: 'ScreenSeek',
+    id: 'thundersearch',
+    name: 'ThunderSearch',
     tagline: 'Organize your screenshots.',
     description: 'Auto-organizes, tags, and lets you search your captures instantly.',
     useCase: 'Find any screenshot in seconds',
@@ -194,7 +207,9 @@ const APPS = [
     freeTier: '100 screenshots',
     proTier: 'Unlimited + OCR search',
     status: 'live',
-    link: '#'
+    link: '#',
+    retailValue: 30,
+    comparable: 'Eagle $29'
   },
   {
     id: 'quickshot',
@@ -207,7 +222,9 @@ const APPS = [
     freeTier: '10 annotations/day',
     proTier: 'Unlimited + all features',
     status: 'live',
-    link: '#'
+    link: '#',
+    retailValue: 30,
+    comparable: 'CleanShot X $29'
   },
   {
     id: 'rocketprompt',
@@ -220,9 +237,14 @@ const APPS = [
     freeTier: '20 prompts',
     proTier: 'Unlimited + variables',
     status: 'live',
-    link: '#'
+    link: '#',
+    retailValue: 25,
+    comparable: 'TextExpander $40/yr'
   }
 ]
+
+// Calculate total retail value
+const TOTAL_RETAIL_VALUE = APPS.reduce((sum, app) => sum + app.retailValue, 0)
 
 // Concrete use cases
 const USE_CASES = [
@@ -417,7 +439,7 @@ export default function Home() {
               </div>
               <div className="hidden md:flex items-center">
                 <a href="#pricing" className="bg-[#d4ff00] hover:bg-[#c4ef00] text-black px-5 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-2 group">
-                  Get Lifetime — $49
+                  Get Lifetime — $99
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </a>
               </div>
@@ -431,7 +453,7 @@ export default function Home() {
               <a href="#apps" className="text-slate-300 hover:text-white py-2" onClick={() => setIsMobileMenuOpen(false)}>Apps</a>
               <a href="#features" className="text-slate-300 hover:text-white py-2" onClick={() => setIsMobileMenuOpen(false)}>Features</a>
               <a href="#pricing" className="text-slate-300 hover:text-white py-2" onClick={() => setIsMobileMenuOpen(false)}>Pricing</a>
-              <a href="#pricing" className="bg-[#d4ff00] text-black py-3 rounded-xl font-semibold w-full text-center" onClick={() => setIsMobileMenuOpen(false)}>Get Lifetime — $49</a>
+              <a href="#pricing" className="bg-[#d4ff00] text-black py-3 rounded-xl font-semibold w-full text-center" onClick={() => setIsMobileMenuOpen(false)}>Get Lifetime — $99</a>
             </div>
           )}
         </nav>
@@ -441,88 +463,125 @@ export default function Home() {
           <section className="relative h-dvh md:min-h-screen overflow-hidden z-10" style={{ backgroundColor: '#030303' }}>
             <ShootingStars />
 
-            {/* Full-width background image */}
-            <div className="absolute inset-0 z-0" style={{ backgroundColor: '#030303' }}>
-              <img
-                src="/images/superutils-bg.webp"
-                alt="SuperUtils apps showcase"
-                className="w-full h-full object-cover object-center"
-                width={1920}
-                height={1080}
-                loading="lazy"
-                decoding="async"
-                sizes="(max-width: 640px) 640px, (max-width: 1280px) 1280px, 1920px"
-                srcSet="/images/superutils-bg-640w.webp 640w, /images/superutils-bg-1280w.webp 1280w, /images/superutils-bg.webp 1920w"
-              />
-            </div>
 
-            {/* Dark mask for mobile readability */}
-            <div className="absolute inset-0 z-5 bg-black/80 md:bg-black/40 lg:bg-black/20 pointer-events-none" />
 
             {/* Bottom fade transition */}
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-black/80 z-20 pointer-events-none" />
 
             {/* Content overlay */}
-            <div className="relative z-10 h-dvh md:min-h-screen flex items-center md:items-start">
-              <div className="w-full pt-20 pb-16 sm:pt-24 md:pt-28 md:pb-24 px-4 sm:px-8 md:pl-16 lg:pl-20 xl:pl-24">
-                <div className="max-w-lg lg:max-w-xl">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 border border-white/10 text-sm text-zinc-400 mb-8 backdrop-blur-sm">
+            <div className="relative z-10 h-dvh md:min-h-screen flex items-center">
+              <div className="w-full pt-20 pb-16 sm:pt-24 md:pt-28 md:pb-24 px-4 sm:px-6 lg:px-12 xl:px-16">
+                <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+                  {/* Left: Content */}
+                  <div className="w-full lg:w-[38%] lg:flex-shrink-0">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 border border-white/10 text-xs text-zinc-400 mb-5 backdrop-blur-sm"
+                  >
                     <span className="w-2 h-2 rounded-full bg-[#d4ff00] animate-pulse"></span>
-                    Early Bird Lifetime — $49 (ends at Product Hunt launch)
-                  </div>
+                    Early Bird — $99 (ends at PH launch)
+                  </motion.div>
 
-                  <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-tight">
-                    9 essential Mac utilities. <span className="text-[#d4ff00]">One local-first bundle.</span>
-                  </h1>
+                  <motion.h1
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1 }}
+                    className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3 leading-tight"
+                  >
+                    <span className="text-[#d4ff00]">9 Mac apps.</span> One price. <span className="text-[#d4ff00]">Yours forever.</span>
+                  </motion.h1>
 
-                  <p className="text-sm sm:text-base md:text-lg lg:text-xl text-slate-400 max-w-xl mb-8 sm:mb-10 leading-relaxed">
-                    Works 100% offline. Privacy-focused. <span className="text-white font-medium">Get lifetime access during launch</span> — after Jan 1, SuperUtils switches to subscription pricing.
-                  </p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="text-sm md:text-base text-slate-400 max-w-md mb-6 leading-relaxed"
+                  >
+                    <span className="text-white">100% offline.</span> No subscriptions. No tracking. After Jan 1, <span className="text-[#d4ff00] font-medium">lifetime ends</span> — subscription only.
+                  </motion.p>
 
-                  <div className="flex flex-col sm:flex-row items-start gap-4 mb-6">
-                    <a href="#pricing" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black font-bold transition-all group shadow-lg shadow-[#d4ff00]/30">
-                      Get Lifetime — $49
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.3 }}
+                    className="flex flex-col sm:flex-row items-start gap-3 mb-5"
+                  >
+                    <a href="#pricing" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black text-sm font-bold transition-all group shadow-lg shadow-[#d4ff00]/30 hover:scale-105">
+                      Get Lifetime — $99
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </a>
-                    <a href="#apps" className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-zinc-700 hover:border-zinc-500 bg-black/30 backdrop-blur-sm text-white font-medium transition-all group">
+                    <a href="#apps" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-zinc-700 hover:border-zinc-500 bg-black/30 backdrop-blur-sm text-white text-sm font-medium transition-all group hover:scale-105">
                       See All Apps
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                     </a>
-                  </div>
+                  </motion.div>
 
                   {/* Why SuperUtils - compact strip */}
-                  <div className="mb-8 p-4 rounded-xl bg-black/40 border border-zinc-800 backdrop-blur-sm">
-                    <p className="text-xs text-zinc-500 uppercase tracking-wider mb-3">Why SuperUtils</p>
-                    <div className="grid grid-cols-2 gap-2 text-sm">
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" />
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.4 }}
+                    className="mb-5 p-3 rounded-lg bg-black/40 border border-zinc-800 backdrop-blur-sm"
+                  >
+                    <p className="text-[10px] text-zinc-500 uppercase tracking-wider mb-2">Why SuperUtils</p>
+                    <div className="grid grid-cols-2 gap-1.5 text-xs">
+                      <div className="flex items-center gap-1.5 text-zinc-300">
+                        <Check className="w-3 h-3 text-[#d4ff00] flex-shrink-0" />
                         <span>Lifetime during launch</span>
                       </div>
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" />
+                      <div className="flex items-center gap-1.5 text-zinc-300">
+                        <Check className="w-3 h-3 text-[#d4ff00] flex-shrink-0" />
                         <span>Works 100% offline</span>
                       </div>
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" />
-                        <span>Your data stays on your Mac</span>
+                      <div className="flex items-center gap-1.5 text-zinc-300">
+                        <Check className="w-3 h-3 text-[#d4ff00] flex-shrink-0" />
+                        <span>Data stays on your Mac</span>
                       </div>
-                      <div className="flex items-center gap-2 text-zinc-300">
-                        <Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" />
+                      <div className="flex items-center gap-1.5 text-zinc-300">
+                        <Check className="w-3 h-3 text-[#d4ff00] flex-shrink-0" />
                         <span>9 apps, one price</span>
                       </div>
                     </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.5, delay: 0.5 }}
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Check className="w-3 h-3 text-[#d4ff00]" />
+                      <span>All 9 apps live</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Shield className="w-3 h-3" />
+                      <span>Test free first</span>
+                    </div>
+                  </motion.div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-x-6 sm:gap-y-3 text-xs sm:text-sm text-slate-500">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#d4ff00]" />
-                      <span>8 apps available now · 1 shipping soon</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Shield className="w-4 h-4" />
-                      <span>30-day money-back guarantee</span>
-                    </div>
-                  </div>
+                  {/* Right: Hero Image */}
+                  <motion.div
+                    initial={{ opacity: 0, x: 50, scale: 0.95 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+                    className="hidden lg:flex lg:w-[62%] justify-center items-center"
+                  >
+                    <motion.img
+                      src="/hero-image.webp"
+                      alt="SuperUtils Mac apps showcase"
+                      className="w-full h-auto scale-110 origin-center"
+                      width={1536}
+                      height={1024}
+                      loading="eager"
+                      decoding="async"
+                      animate={{ y: [0, -10, 0] }}
+                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  </motion.div>
                 </div>
               </div>
             </div>
@@ -543,18 +602,39 @@ export default function Home() {
               </div>
 
               {/* Section Header - Setapp style */}
-              <div className="text-center mb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-16"
+              >
                 <p className="text-sm text-[#d4ff00] font-medium uppercase tracking-wider mb-4">What you get with SuperUtils</p>
                 <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                   With a single payment, you get <span className="text-[#d4ff00]">9 essential Mac utilities</span> for life.
                 </h2>
-                <p className="text-zinc-400 text-lg max-w-2xl mx-auto">Voice-to-text, clipboard history, screen recording, focus mode, AI writing, and more. No subscriptions. No tracking. Just software that works.</p>
-              </div>
+                <p className="text-zinc-400 text-lg max-w-2xl mx-auto mb-6">Voice-to-text, clipboard history, screen recording, focus mode, AI writing, and more. No subscriptions. No tracking. Just software that works.</p>
+
+                {/* Flagship Callout */}
+                <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-zinc-900/80 border border-zinc-700 text-sm">
+                  <Video className="w-5 h-5 text-[#d4ff00]" />
+                  <span className="text-zinc-300">MotionDeck alone is worth <span className="text-white font-bold">$150</span></span>
+                  <span className="text-zinc-500">—</span>
+                  <span className="text-emerald-400 font-medium">get 8 more apps included</span>
+                </div>
+              </motion.div>
 
               {/* All Apps Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {APPS.map((app) => (
-                  <SpotlightCard key={app.id} className="group transition-all duration-300 hover:shadow-lg hover:shadow-[#d4ff00]/20">
+                {APPS.map((app, idx) => (
+                  <motion.div
+                    key={app.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  >
+                  <SpotlightCard className="group transition-all duration-300 hover:shadow-lg hover:shadow-[#d4ff00]/20">
                     <div className="p-6 h-full flex flex-col">
                       {/* Status Badge */}
                       <div className="flex items-center justify-between mb-4">
@@ -573,6 +653,14 @@ export default function Home() {
                       <h3 className="text-xl font-bold mb-1 text-white">{app.name}</h3>
                       <p className="text-sm font-medium text-[#d4ff00] mb-3">{app.tagline}</p>
                       <p className="text-zinc-400 leading-relaxed text-sm mb-4 flex-1">{app.description}</p>
+
+                      {/* Value Tag */}
+                      <div className="flex items-center gap-2 mb-4 text-xs">
+                        <span className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                          ${app.retailValue} value
+                        </span>
+                        <span className="text-zinc-500">vs {app.comparable}</span>
+                      </div>
 
                       {/* Features */}
                       <div className="flex flex-wrap gap-2 mb-4">
@@ -603,6 +691,7 @@ export default function Home() {
                       </div>
                     </div>
                   </SpotlightCard>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -616,15 +705,28 @@ export default function Home() {
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/80 to-transparent z-0 pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="text-center mb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-16"
+              >
                 <h2 className="text-3xl md:text-5xl font-bold mb-4">
                   What you can <span className="text-[#d4ff00]">do with it</span>
                 </h2>
                 <p className="text-zinc-400 max-w-xl mx-auto">Stop juggling separate apps. One bundle covers your daily workflow.</p>
-              </div>
+              </motion.div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {USE_CASES.map((useCase, idx) => (
-                  <div key={idx} className="group relative p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-[#d4ff00]/30 transition-all duration-300">
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    className="group relative p-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900 hover:border-[#d4ff00]/30 transition-all duration-300"
+                  >
                     <div className="flex items-start gap-4">
                       <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#d4ff00]/10 text-[#d4ff00] flex-shrink-0">
                         <useCase.icon className="w-5 h-5" />
@@ -635,7 +737,7 @@ export default function Home() {
                         <p className="text-xs text-zinc-600">via {useCase.app}</p>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -649,27 +751,40 @@ export default function Home() {
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/80 to-transparent z-0 pointer-events-none" />
 
             <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="text-center mb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-12"
+              >
                 <h2 className="text-3xl md:text-5xl font-bold mb-4">
                   Pay once during launch. <span className="text-[#d4ff00]">Own forever.</span>
                 </h2>
                 <p className="text-zinc-400">Lifetime is limited-time. After Jan 1, SuperUtils becomes subscription-only.</p>
-              </div>
+              </motion.div>
 
               {/* Single Bundle Card */}
-              <div className="p-8 md:p-10 rounded-2xl border-2 border-[#d4ff00]/50 bg-zinc-900/50 relative overflow-hidden">
-                {/* Badge */}
-                <div className="absolute top-4 right-4">
+              <motion.div
+                initial={{ opacity: 0, y: 30, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="p-8 md:p-10 rounded-2xl border-2 border-[#d4ff00]/50 bg-zinc-900/50 relative overflow-hidden"
+              >
+                {/* Badges */}
+                <div className="absolute top-4 right-4 flex gap-2">
+                  <span className="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">${TOTAL_RETAIL_VALUE} value</span>
                   <span className="text-xs px-3 py-1 rounded-full bg-[#d4ff00] text-black font-bold">EARLY BIRD</span>
                 </div>
 
                 <div className="text-center mb-8">
                   <h3 className="text-2xl font-bold mb-2 text-white">Lifetime Bundle</h3>
                   <div className="flex items-baseline justify-center gap-3 mb-2">
-                    <span className="text-5xl md:text-6xl font-bold text-[#d4ff00]">$49</span>
-                    <span className="text-xl text-zinc-500 line-through">$99</span>
+                    <span className="text-5xl md:text-6xl font-bold text-[#d4ff00]">$99</span>
+                    <span className="text-xl text-zinc-500 line-through">${TOTAL_RETAIL_VALUE}</span>
                   </div>
-                  <p className="text-zinc-400">One payment. Yours forever.</p>
+                  <p className="text-zinc-400">One payment. Yours forever. <span className="text-emerald-400 font-medium">Save ${TOTAL_RETAIL_VALUE - 99}.</span></p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
@@ -695,28 +810,34 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-3">
                     <Check className="w-5 h-5 text-[#d4ff00] flex-shrink-0" />
-                    <span className="text-white">30-day money-back</span>
+                    <span className="text-white">Test free first</span>
                   </div>
                 </div>
 
-                <a href="/prelaunch" className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black font-bold text-lg transition-all shadow-lg shadow-[#d4ff00]/30">
-                  Get Lifetime — $49
+                <a href="/prelaunch" className="flex items-center justify-center gap-2 w-full py-4 px-6 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black font-bold text-lg transition-all shadow-lg shadow-[#d4ff00]/30 hover:scale-[1.02]">
+                  Get Lifetime — $99
                   <ArrowRight className="w-5 h-5" />
                 </a>
-              </div>
+              </motion.div>
 
               {/* Pricing Timeline */}
-              <div className="mt-8 p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mt-8 p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+              >
                 <p className="text-sm text-zinc-500 uppercase tracking-wider mb-4 text-center">Pricing Timeline</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
                   <div className="p-4 rounded-lg bg-[#d4ff00]/10 border border-[#d4ff00]/30">
                     <p className="text-[#d4ff00] font-bold mb-1">Now — Early Bird</p>
-                    <p className="text-2xl font-bold text-white">$49</p>
+                    <p className="text-2xl font-bold text-white">$99</p>
                     <p className="text-xs text-zinc-500 mt-1">Until PH launch</p>
                   </div>
                   <div className="p-4 rounded-lg bg-zinc-800/50 border border-zinc-700">
                     <p className="text-zinc-400 font-medium mb-1">After PH Launch</p>
-                    <p className="text-2xl font-bold text-white">$99</p>
+                    <p className="text-2xl font-bold text-white">$149</p>
                     <p className="text-xs text-zinc-500 mt-1">Until Dec 31</p>
                   </div>
                   <div className="p-4 rounded-lg bg-zinc-800/50 border border-zinc-700">
@@ -725,7 +846,30 @@ export default function Home() {
                     <p className="text-xs text-zinc-500 mt-1">Lifetime discontinued</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
+
+              {/* Setapp Comparison */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="mt-8 p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+              >
+                <p className="text-sm text-zinc-500 uppercase tracking-wider mb-4 text-center">Why not subscription?</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-lg bg-zinc-800/30 border border-zinc-700/50 text-center">
+                    <p className="text-zinc-400 text-sm mb-1">Setapp</p>
+                    <p className="text-xl font-bold text-white">$120<span className="text-sm font-normal text-zinc-500">/year</span></p>
+                    <p className="text-xs text-zinc-500 mt-2">You don't own the apps</p>
+                  </div>
+                  <div className="p-4 rounded-lg bg-[#d4ff00]/10 border border-[#d4ff00]/30 text-center">
+                    <p className="text-[#d4ff00] text-sm mb-1">SuperUtils</p>
+                    <p className="text-xl font-bold text-white">$99<span className="text-sm font-normal text-zinc-500"> once</span></p>
+                    <p className="text-xs text-emerald-400 mt-2">Yours forever. No recurring fees.</p>
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </section>
 
@@ -737,15 +881,27 @@ export default function Home() {
             <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/80 to-transparent z-0 pointer-events-none" />
 
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-              <div className="text-center mb-12">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6 }}
+                className="text-center mb-12"
+              >
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
                   Frequently Asked <span className="text-[#d4ff00]">Questions</span>
                 </h2>
-              </div>
+              </motion.div>
 
               <div className="space-y-6">
                 {/* FAQ 1 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-3">What's included in the bundle?</h3>
                   <p className="text-zinc-400 mb-3">9 Mac utility apps:</p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-zinc-400">
@@ -754,42 +910,72 @@ export default function Home() {
                     <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> ClipBoard Pro — clipboard history</li>
                     <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> ShipMode — focus mode</li>
                     <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> DemonChat — AI chat client</li>
-                    <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> ScreenSeek — screenshot organizer</li>
+                    <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> ThunderSearch — screenshot organizer</li>
                     <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> QuickShot — screenshot annotation</li>
                     <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#d4ff00] flex-shrink-0" /> RocketPrompt — prompt library</li>
                     <li className="flex items-center gap-2"><Clock className="w-4 h-4 text-zinc-500 flex-shrink-0" /> MagicCursor — AI writing <span className="text-xs text-zinc-500">(shipping soon)</span></li>
                   </ul>
-                </div>
+                </motion.div>
 
                 {/* FAQ 2 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: 0.1 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-2">How do the AI-powered apps work?</h3>
                   <p className="text-zinc-400">Apps like DemonChat and MagicCursor support both cloud APIs (OpenAI, Claude, Gemini) and local AI via Ollama — so you can run models entirely on your Mac with zero internet. You bring your own API key or run locally — we never see your data or charge extra for AI usage.</p>
-                </div>
+                </motion.div>
 
                 {/* FAQ 3 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: 0.15 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-2">Will the apps work offline?</h3>
                   <p className="text-zinc-400">Yes. All apps work 100% offline. Your data stays on your Mac — no cloud sync, no tracking, no telemetry. The only exception is AI features which require internet to reach the API (but your data still never touches our servers).</p>
-                </div>
+                </motion.div>
 
                 {/* FAQ 4 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: 0.2 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-2">What happens after January 1?</h3>
                   <p className="text-zinc-400">After Jan 1, 2025, we're switching to subscription pricing and discontinuing lifetime licenses. If you buy during the launch period, you keep lifetime access forever — your license never expires, and you'll continue receiving all future updates.</p>
-                </div>
+                </motion.div>
 
                 {/* FAQ 5 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: 0.25 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-2">Can I get a refund?</h3>
-                  <p className="text-zinc-400">Absolutely. We offer a 30-day money-back guarantee, no questions asked. If SuperUtils isn't right for you, just email us and we'll refund you in full.</p>
-                </div>
+                  <p className="text-zinc-400">All apps are available free to test first. We encourage you to try them thoroughly before purchasing. Since you can test everything for free, we do not offer refunds.</p>
+                </motion.div>
 
                 {/* FAQ 6 */}
-                <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.4, delay: 0.3 }}
+                  className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800"
+                >
                   <h3 className="text-lg font-bold text-white mb-2">Do I get future updates?</h3>
                   <p className="text-zinc-400">Yes. Your lifetime license includes all future updates to all 9 apps. When we add new features or apps to the bundle, you get them automatically at no extra cost.</p>
-                </div>
+                </motion.div>
               </div>
             </div>
           </section>
@@ -799,32 +985,64 @@ export default function Home() {
             {/* Top fade transition */}
             <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-black/80 to-transparent z-0 pointer-events-none" />
 
-            <div className="max-w-4xl mx-auto rounded-[2.5rem] border border-zinc-800 bg-zinc-900/50 backdrop-blur-xl py-8 sm:py-12 md:py-16 px-4 sm:px-6 text-center relative overflow-hidden z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 40, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+              className="max-w-4xl mx-auto rounded-[2.5rem] border border-zinc-800 bg-zinc-900/50 backdrop-blur-xl py-8 sm:py-12 md:py-16 px-4 sm:px-6 text-center relative overflow-hidden z-10"
+            >
               <div className="relative z-10">
-                <h2 className="text-3xl md:text-5xl font-bold mb-4 text-white">Lifetime access ends soon.</h2>
-                <p className="text-zinc-400 mb-8 max-w-lg mx-auto text-lg">
+                <motion.h2
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="text-3xl md:text-5xl font-bold mb-4 text-white"
+                >
+                  Lifetime access ends soon.
+                </motion.h2>
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="text-zinc-400 mb-8 max-w-lg mx-auto text-lg"
+                >
                   After Jan 1, SuperUtils becomes subscription-only. Lock in lifetime access now.
-                </p>
+                </motion.p>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto mb-6">
-                  <a href="/prelaunch" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black font-bold transition-all group shadow-lg shadow-[#d4ff00]/30">
-                    Get Lifetime — $49
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto mb-6"
+                >
+                  <a href="/prelaunch" className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#d4ff00] hover:bg-[#c4ef00] text-black font-bold transition-all group shadow-lg shadow-[#d4ff00]/30 hover:scale-105">
+                    Get Lifetime — $99
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </a>
-                </div>
+                </motion.div>
 
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-zinc-500">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-zinc-500"
+                >
                   <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-[#d4ff00]" />
                     <span>Works 100% offline</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-[#d4ff00]" />
-                    <span>30-day money-back guarantee</span>
+                    <span>Test free first</span>
                   </div>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </section>
         </main>
 

@@ -50,7 +50,7 @@ useEffect(() => {
 
   if (ref) {
     // Track referral via LicenseHub API
-    fetch(`https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/track?ref=${ref}&redirect=https://superutils.app`, {
+    fetch(`https://licensehub.superutils.app/api/affiliates/track?ref=${ref}&redirect=https://superutils.app`, {
       credentials: 'include' // Important for cookie
     });
   }
@@ -71,7 +71,7 @@ export function middleware(request: NextRequest) {
 
   if (ref) {
     // Redirect to LicenseHub tracking endpoint
-    const trackUrl = new URL('https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/track');
+    const trackUrl = new URL('https://licensehub.superutils.app/api/affiliates/track');
     trackUrl.searchParams.set('ref', ref);
     trackUrl.searchParams.set('redirect', request.nextUrl.toString());
 
@@ -159,7 +159,7 @@ export async function POST(request: NextRequest) {
 
       // If there's an affiliate, create conversion in LicenseHub
       if (affiliateRef && visitorId) {
-        const licenseHubApi = 'https://licensehub-api.qhkmdev90.workers.dev';
+        const licenseHubApi = 'https://licensehub.superutils.app';
 
         // Call LicenseHub API to create conversion
         await fetch(`${licenseHubApi}/api/stripe/webhook`, {
@@ -360,7 +360,7 @@ export default function AffiliatePage() {
 
 ```bash
 # 1. Test referral tracking
-curl "https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/track?ref=TEST123&redirect=https://superutils.app"
+curl "https://licensehub.superutils.app/api/affiliates/track?ref=TEST123&redirect=https://superutils.app"
 # Should set cookies and redirect
 
 # 2. Test checkout with cookie

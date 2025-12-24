@@ -42,7 +42,7 @@ All core components of the affiliate tracking system have been tested and verifi
 
 **Test**:
 ```bash
-curl -X POST "https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/conversions/create" \
+curl -X POST "https://licensehub.superutils.app/api/affiliates/conversions/create" \
   -H "Content-Type: application/json" \
   -d '{
     "affiliateRef": "REF-TESTAFP5NM",

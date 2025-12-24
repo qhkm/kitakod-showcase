@@ -29,7 +29,7 @@ SuperUtils is a bundle of macOS productivity apps for builders. One toolkit, mul
 |-----|---------|-------------|
 | MagicCursor | AI writing in any app | Universal AI text enhancement |
 | NoteAI | Think out loud, stay organized | Voice-first note taking with AI |
-| ScreenSeek | Find it. Fast. | Visual search within screenshots and videos |
+| ThunderSearch | Find it. Fast. | Visual search within screenshots and videos |
 | MarkShot | Capture. Annotate. Share. | Screenshot annotation tool |
 | RocketPrompt | Your prompts, ready to launch. | AI prompt library manager |
 

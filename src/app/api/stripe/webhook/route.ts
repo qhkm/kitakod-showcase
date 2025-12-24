@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getStripe } from '@/lib/stripe';
 import type Stripe from 'stripe';
 
-const LICENSEHUB_API = 'https://licensehub-api.qhkmdev90.workers.dev';
+const LICENSEHUB_API = 'https://licensehub.superutils.app';
 
 /**
  * POST /api/stripe/webhook

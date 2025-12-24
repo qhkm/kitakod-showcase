@@ -34,7 +34,7 @@ Add to `src/app/layout.tsx`:
 useEffect(() => {
   const ref = new URLSearchParams(window.location.search).get('ref');
   if (ref) {
-    fetch(`https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/track?ref=${ref}&redirect=${window.location.href}`, {
+    fetch(`https://licensehub.superutils.app/api/affiliates/track?ref=${ref}&redirect=${window.location.href}`, {
       credentials: 'include'
     });
   }
@@ -52,7 +52,7 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const ref = request.nextUrl.searchParams.get('ref');
   if (ref) {
-    const trackUrl = `https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/track?ref=${ref}&redirect=${request.url}`;
+    const trackUrl = `https://licensehub.superutils.app/api/affiliates/track?ref=${ref}&redirect=${request.url}`;
     return NextResponse.redirect(trackUrl);
   }
   return NextResponse.next();
@@ -108,7 +108,7 @@ export async function POST(request: NextRequest) {
 
     if (affiliate_ref && visitor_id) {
       // Call LicenseHub to create conversion
-      await fetch('https://licensehub-api.qhkmdev90.workers.dev/api/stripe/webhook', {
+      await fetch('https://licensehub.superutils.app/api/stripe/webhook', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
 
 ```bash
 # 1. Create test affiliate
-curl -X POST https://licensehub-api.qhkmdev90.workers.dev/api/affiliates/apply \
+curl -X POST https://licensehub.superutils.app/api/affiliates/apply \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com","password":"test1234","name":"Test Affiliate"}'
 

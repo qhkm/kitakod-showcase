@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const LICENSEHUB_API = 'https://licensehub-api.qhkmdev90.workers.dev';
+const LICENSEHUB_API = 'https://licensehub.superutils.app';
 const COOKIE_DURATION_DAYS = 30;
 
 /**

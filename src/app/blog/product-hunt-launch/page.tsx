@@ -252,7 +252,7 @@ export default function ProductHuntLaunchPost() {
               <p className="text-zinc-400 text-sm">Think out loud, stay organized. Voice-first notes with AI tagging.</p>
             </div>
             <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800">
-              <h3 className="font-semibold text-white mb-1">ScreenSeek</h3>
+              <h3 className="font-semibold text-white mb-1">ThunderSearch</h3>
               <p className="text-zinc-400 text-sm">Find it. Fast. Visual search within screenshots and videos.</p>
             </div>
             <div className="p-4 rounded-xl bg-zinc-900/50 border border-zinc-800">

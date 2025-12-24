@@ -86,7 +86,7 @@ export function HeroSection({ waitlistCount }: { waitlistCount: number }) {
           >
             <Clock className="w-4 h-4 text-[#d4ff00]" />
           </motion.div>
-          <span className="text-[#d4ff00] font-medium">Early Bird: $49 (ends Dec 31)</span>
+          <span className="text-[#d4ff00] font-medium">Early Bird: $99 (ends at PH launch)</span>
         </motion.div>
 
         {/* Headline */}
@@ -398,7 +398,7 @@ export const appIcons: Record<string, React.ComponentType<{ className?: string }
   shipmode: Shield,
   markshot: Command,
   rocketprompt: Sparkles,
-  screenseek: Search,
+  thundersearch: Search,
 }
 
 // Pricing Card Component
@@ -553,43 +553,45 @@ export function AppsGrid() {
       </div>
 
       {/* Coming Soon Apps */}
-      <div>
-        <motion.div
-          className="flex items-center gap-2 mb-4"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-        >
-          <span className="w-2 h-2 rounded-full bg-zinc-500 animate-pulse"></span>
-          <span className="text-sm font-medium text-zinc-500">Coming Soon</span>
-        </motion.div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {CONFIG.apps.comingSoon.map((app, idx) => {
-            const Icon = appIcons[app.id] || Zap
-            return (
-              <motion.div
-                key={app.id}
-                className="p-4 rounded-xl border border-zinc-800/50 bg-zinc-900/30"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 + idx * 0.08 }}
-                whileHover={{ scale: 1.02, borderColor: 'rgba(212, 255, 0, 0.2)' }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-zinc-800 text-zinc-500">
-                    <Icon className="w-4 h-4" />
+      {CONFIG.apps.comingSoon && CONFIG.apps.comingSoon.length > 0 && (
+        <div>
+          <motion.div
+            className="flex items-center gap-2 mb-4"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span className="w-2 h-2 rounded-full bg-zinc-500 animate-pulse"></span>
+            <span className="text-sm font-medium text-zinc-500">Coming Soon</span>
+          </motion.div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {CONFIG.apps.comingSoon.map((app: any, idx: number) => {
+              const Icon = appIcons[app.id] || Zap
+              return (
+                <motion.div
+                  key={app.id}
+                  className="p-4 rounded-xl border border-zinc-800/50 bg-zinc-900/30"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + idx * 0.08 }}
+                  whileHover={{ scale: 1.02, borderColor: 'rgba(212, 255, 0, 0.2)' }}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-zinc-800 text-zinc-500">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-medium text-zinc-300 text-sm">{app.name}</h3>
+                      <p className="text-xs text-zinc-600">{app.tagline}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-medium text-zinc-300 text-sm">{app.name}</h3>
-                    <p className="text-xs text-zinc-600">{app.tagline}</p>
-                  </div>
-                </div>
-              </motion.div>
-            )
-          })}
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </>
   )
 }
